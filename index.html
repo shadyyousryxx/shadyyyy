@@ -12,22 +12,17 @@
     <link rel="icon" type="image/jpeg" href="https://i.ibb.co/bRzWVmPC/logo.jpg">
     <link rel="apple-touch-icon" href="https://i.ibb.co/bRzWVmPC/logo.jpg">
 
-    <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Firebase (V8 Compat) للربط مع الكاشير -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Phosphor Icons (For modern UI icons) -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
@@ -77,7 +72,6 @@
 </head>
 <body class="bg-gray-50 text-gray-800 dark:bg-darkBg dark:text-gray-200 antialiased transition-colors duration-300">
 
-    <!-- 1. Splash / Home Screen -->
     <div id="splash-screen" class="fixed inset-0 z-[100] splash-bg flex flex-col items-center justify-center text-white transition-opacity duration-500">
         <div class="animate-bounce mb-6">
             <img src="https://i.ibb.co/bRzWVmPC/logo.jpg" class="w-32 h-32 rounded-full border-4 border-secondary object-cover shadow-2xl bg-white">
@@ -95,10 +89,8 @@
         </button>
     </div>
 
-    <!-- 2. Main App Content (Hidden initially) -->
     <div id="main-app" class="hidden pb-24">
         
-        <!-- Header & Nav -->
         <header class="sticky top-0 z-40 glass-nav border-b border-gray-200 dark:border-gray-800 shadow-sm">
             <div class="px-4 py-3 flex justify-between items-center">
                 <div class="flex items-center gap-3">
@@ -116,7 +108,6 @@
                 </div>
             </div>
 
-            <!-- Search Bar -->
             <div class="px-4 pb-3">
                 <div class="relative">
                     <input type="text" id="searchInput" oninput="filterMenu()" placeholder="ابحث عن وجبتك المفضلة..." 
@@ -125,19 +116,14 @@
                 </div>
             </div>
 
-            <!-- Categories Tabs -->
             <div class="flex overflow-x-auto hide-scrollbar gap-2 px-4 pb-3" id="cat-tabs">
-                <!-- Injected via JS -->
-            </div>
+                </div>
         </header>
 
-        <!-- Menu Grid -->
         <main class="p-4">
             <div id="items-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Items injected via JS -->
-            </div>
+                </div>
             
-            <!-- Empty State for Search -->
             <div id="empty-search" class="hidden flex-col items-center justify-center py-12 text-gray-400">
                 <i class="ph ph-magnifying-glass text-5xl mb-3 opacity-50"></i>
                 <p class="font-bold">لم نجد ما تبحث عنه!</p>
@@ -145,7 +131,6 @@
         </main>
     </div>
 
-    <!-- 3. Floating Cart Button (Bottom) -->
     <div id="fab-cart" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden transition-transform duration-300">
         <button onclick="openCart()" class="bg-primary text-white px-6 py-3.5 rounded-full shadow-xl shadow-red-500/30 font-bold flex items-center gap-3 hover:bg-red-700 transition active:scale-95">
             <div class="relative">
@@ -158,7 +143,6 @@
         </button>
     </div>
 
-    <!-- 4. Item Options Modal (Bottom Sheet) -->
     <div id="item-modal" class="fixed inset-0 z-50 hidden">
         <div class="drawer-overlay absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0" onclick="closeItemModal()"></div>
         <div class="drawer-content absolute bottom-0 left-0 right-0 bg-white dark:bg-darkCard rounded-t-3xl translate-y-full opacity-0 max-h-[90vh] flex flex-col shadow-2xl sm:max-w-md sm:mx-auto">
@@ -169,8 +153,7 @@
             </div>
             
             <div class="p-5 overflow-y-auto hide-scrollbar flex-1 space-y-5" id="options-render">
-                <!-- Options injected here -->
-            </div>
+                </div>
             
             <div class="p-5 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-darkCard/80">
                 <div class="flex items-center gap-4">
@@ -188,7 +171,6 @@
         </div>
     </div>
 
-    <!-- 5. Cart & Checkout Drawer -->
     <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
         <div class="drawer-overlay absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0" onclick="closeCart()"></div>
         <div class="drawer-content absolute top-0 bottom-0 left-0 w-full sm:max-w-md bg-white dark:bg-darkCard -translate-x-full opacity-0 flex flex-col shadow-2xl">
@@ -199,18 +181,14 @@
             </div>
             
             <div class="flex-1 overflow-y-auto p-4 bg-gray-50 dark:bg-darkBg">
-                <!-- Info Alert -->
                 <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-500/30 rounded-xl p-3 mb-5 flex gap-3 text-sm">
                     <i class="ph ph-info text-blue-500 text-lg flex-shrink-0 mt-0.5"></i>
                     <p class="text-blue-700 dark:text-blue-400 font-semibold">متاح الآن خدمة التوصيل لباب المنزل أو الاستلام من الفرع.</p>
                 </div>
 
-                <!-- Cart Items -->
                 <div id="cart-display" class="space-y-3 mb-6">
-                    <!-- Items -->
-                </div>
+                    </div>
 
-                <!-- Checkout Form -->
                 <div id="checkout-form" class="space-y-4 bg-white dark:bg-darkCard p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hidden">
                     <h3 class="font-bold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-2">بيانات الطلب</h3>
                     
@@ -224,7 +202,6 @@
                         <input type="tel" id="customer-phone" placeholder="أدخل رقمك" class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary dark:text-white outline-none">
                     </div>
                     
-                    <!-- اختيار نوع الطلب (توصيل / استلام) -->
                     <div>
                         <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-2 block">نوع الطلب</label>
                         <div class="flex gap-2 bg-gray-50 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700">
@@ -239,7 +216,6 @@
                         </div>
                     </div>
 
-                    <!-- حقول الاستلام من الفرع -->
                     <div id="pickup-fields">
                         <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1 block">فرع الاستلام</label>
                         <select id="branch-select" class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary dark:text-white outline-none">
@@ -249,7 +225,6 @@
                         </select>
                     </div>
 
-                    <!-- حقول التوصيل (مخفية افتراضياً) -->
                     <div id="delivery-fields" class="hidden space-y-3 bg-blue-50/50 dark:bg-blue-900/10 p-3 rounded-xl border border-blue-100 dark:border-blue-800/30">
                         <div>
                             <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1 block">اسم الشارع <span class="text-red-500">*</span></label>
@@ -298,14 +273,13 @@
                     <span class="text-gray-500 font-bold text-sm">الإجمالي المطلوب:</span>
                     <span class="text-2xl font-black text-primary"><span id="total-val">0.000</span> ر.ع</span>
                 </div>
-                <button id="btn-submit-order" onclick="submitOrder()" disabled class="w-full bg-[#25D366] disabled:bg-gray-400 hover:bg-green-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition active:scale-95 flex justify-center items-center gap-2">
-                    <i class="ph ph-whatsapp-logo text-2xl"></i> إرسال الطلب وإتمام الدفع
+                <button id="btn-submit-order" onclick="submitOrder()" disabled class="w-full bg-primary disabled:bg-gray-400 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition active:scale-95 flex justify-center items-center gap-2">
+                    <i class="ph ph-check-circle text-2xl"></i> تأكيد الطلب وإرساله
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Toasts Container -->
     <div id="toast-container" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 pointer-events-none w-[90%] sm:w-auto text-center"></div>
 
     <script>
@@ -789,7 +763,6 @@
 
         // --- Checkout & Time ---
 
-        // دالة تغيير نوع الطلب (توصيل/استلام)
         function toggleOrderType() {
             const orderType = document.querySelector('input[name="order-type"]:checked').value;
             const pickupFields = document.getElementById('pickup-fields');
@@ -812,25 +785,25 @@
             const [openH, openM] = openingTime.split(':').map(Number);
             const [closeH, closeM] = closingTime.split(':').map(Number);
             
-            // معالجة إذا كان وقت الإغلاق بعد منتصف الليل (مثال: يفتح 10 ص ويغلق 2 ص)
+            let openTotal = openH * 60 + openM;
+            let closeTotal = closeH * 60 + closeM;
+
             if (closeTotal <= openTotal) {
                 closeTotal += 24 * 60;
             }
             
             let currentTotal = now.getHours() * 60 + now.getMinutes();
             
-            // إذا كنا بعد منتصف الليل وقبل وقت الإغلاق (لليوم التالي)، نضيف 24 ساعة للوقت الحالي
             if (currentTotal < openTotal && currentTotal <= closeTotal - (24 * 60)) {
                 currentTotal += 24 * 60;
             }
 
-            // يبدأ الوقت من وقت الفتح أو الوقت الحالي + وقت التحضير (أيهما أكبر)
             let prepTime = parseInt(deliveryTime) || 20;
             let startMins = Math.max(openTotal, Math.ceil((currentTotal + prepTime) / 15) * 15); 
             
             let count = 0;
             for(let m = startMins; m <= closeTotal; m += 15) { 
-                if (count > 20) break; // عرض 20 خيار كحد أقصى
+                if (count > 20) break; 
                 let h = Math.floor(m / 60) % 24;
                 let mm = m % 60;
                 let timeStr = formatTimeAMPM(`${h}:${mm < 10 ? '0' + mm : mm}`);
@@ -854,7 +827,7 @@
             }
         }
 
-        // --- دالة إرسال الطلب مع الـ Firebase ---
+        // --- دالة إرسال الطلب مع الـ Firebase (بدون واتساب) ---
         function submitOrder() {
             if(!isRestaurantOpen()) {
                 showToast(`عذراً، انتهت أوقات عمل المطعم للتو.`, 'error');
@@ -905,9 +878,9 @@
                 date: new Date().toLocaleString('ar-EG'),
                 customerName: custName,
                 customerPhone: custPhone,
-                orderType: orderType, // pickup OR delivery
+                orderType: orderType, 
                 branch: branch,
-                address: fullAddress, // If delivery
+                address: fullAddress, 
                 pickupTime: finalTime,
                 notes: pNotes,
                 total: totalAmount,
@@ -938,39 +911,13 @@
                     }).catch(e => console.error('Sheet Error:', e));
                 }
 
-                // تجهيز رسالة الواتساب
-                let text = `*طلب جديد - مطعم البركة 🍗*\n`;
-                text += orderType === 'pickup' ? `🔴 *طلب استلام من الفرع*\n` : `🛵 *طلب توصيل للمنزل*\n`;
-                text += `👤 العميل: ${custName}\n`;
-                text += `📞 الهاتف: ${custPhone}\n`;
+                // إشعار النجاح فقط (بدون تكوين رسالة واتساب)
+                showToast('تم إرسال الطلب للمطعم بنجاح! 🚀');
                 
-                if (orderType === 'pickup') {
-                    text += `📍 الفرع: ${branch}\n`;
-                } else {
-                    text += `📍 عنوان التوصيل:\n  ${fullAddress.replace(/،/g, '\n  ')}\n`;
-                }
-
-                text += `⏱️ وقت التجهيز/الاستلام: *${finalTime}*\n`;
-                if(pNotes) text += `📝 ملاحظات: ${pNotes}\n`;
-                text += `\n-- التفاصيل --\n`;
-                
-                cart.forEach(i => {
-                    text += `▪️ *${i.name}* (العدد: ${i.qty})\n`;
-                    if(i.flv) text += `   - الطعم: ${i.flv}\n`;
-                    if(i.cheeseInfo) text += `   - الجبن: ${i.cheeseInfo}\n`;
-                    if(i.sauces.length) text += `   - صوص: ${i.sauces.join('، ')}\n`;
-                    if(i.drinks.length) text += `   - مشروب: ${i.drinks.join('، ')}\n`;
-                    if(i.note) text += `   - ملاحظة: ${i.note}\n`;
-                    text += `   - السعر: ${i.totalPrice.toFixed(3)} ر.ع\n\n`;
-                });
-                text += `====================\n💰 *الإجمالي: ${document.getElementById('total-val').innerText} ر.ع*\n====================`;
-                
-                showToast('تم إرسال الطلب للمطعم بنجاح! جاري تحويلك للواتساب 🚀');
-                
+                // إعادة تهيئة السلة وإغلاقها بعد ثانية ونصف
                 setTimeout(() => {
-                    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`);
                     submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="ph ph-whatsapp-logo text-2xl"></i> إرسال الطلب وإتمام الدفع';
+                    submitBtn.innerHTML = '<i class="ph ph-check-circle text-2xl"></i> تأكيد الطلب وإرساله';
                     cart = [];
                     updateCartUI();
                     closeCart();
@@ -980,7 +927,7 @@
                 console.error("Firebase Error:", error);
                 showToast("حدث خطأ في إرسال الطلب للنظام، حاول مرة أخرى.", "error");
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="ph ph-whatsapp-logo text-2xl"></i> إرسال الطلب وإتمام الدفع';
+                submitBtn.innerHTML = '<i class="ph ph-check-circle text-2xl"></i> تأكيد الطلب وإرساله';
             });
         }
 
